@@ -18,6 +18,8 @@ GNU coreutils implemented in Go
 - [x] `hostid`
 - [x] `sleep`
 - [x] `tty`
+- [x] `id`
+
 ---
 
 
@@ -46,7 +48,6 @@ GNU coreutils implemented in Go
 - [ ] factor
 - [ ] groups
 - [ ] hostname
-- [ ] id
 - [ ] install
 - [ ] join
 - [ ] link

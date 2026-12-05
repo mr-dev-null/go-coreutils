@@ -4,7 +4,7 @@ GNU coreutils implemented in Go
 ---
 
 
-## ✅ Implemented Tools
+##  Implemented Tools
 - [x] `basename`
 - [x] `cat`
 - [x] `cut`
@@ -23,7 +23,7 @@ GNU coreutils implemented in Go
 ---
 
 
-## 📌 Not Yet Implemented
+##  Not Yet Implemented
 - [ ] base32
 - [ ] base64
 - [ ] chcon

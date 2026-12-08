@@ -1,7 +1,6 @@
 # go-coreutils
 
-GNU coreutils reimplemented in Go. Each command lives in its own package and is
-wired to a thin `cmd/<name>` entrypoint with [cobra](https://github.com/spf13/cobra).
+GNU coreutils reimplemented in Go.
 
 ## Requirements
 

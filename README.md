@@ -1,29 +1,61 @@
 # go-coreutils
-GNU coreutils implemented in Go
 
----
+GNU coreutils reimplemented in Go. Each command lives in its own package and is
+wired to a thin `cmd/<name>` entrypoint with [cobra](https://github.com/spf13/cobra).
+
+## Requirements
+
+- Go 1.24 or newer
+- A C toolchain for `hostid` and `tty` (they call libc through cgo)
+
+## Build and install
+
+```sh
+make build          # binaries are written to ./bin
+make install        # or: go install ./cmd/...
+make test           # run the test suite
+make check          # gofmt + go vet + go test
+```
+
+Run a single command without installing it:
+
+```sh
+make run CMD=rev ARGS=README.md
+# or
+go run ./cmd/rev README.md
+```
+
+## Project layout
+
+```
+cmd/<name>/main.go        Thin entrypoint; builds the command and exits.
+internal/<name>/          One package per command: flags, help text, logic.
+internal/cli/             Shared cobra bootstrap.
+internal/errors/          GNU-style diagnostics for file errors.
+internal/fileutil/        Standard-input/file iteration and buffer sizing.
+internal/version/         Version string shared by all commands.
+```
 
 
-##  Implemented Tools
+## Implemented
+
+- [x] `arch`
 - [x] `basename`
 - [x] `cat`
 - [x] `cut`
 - [x] `false`
-- [x] `rev`
-- [x] `true`
-- [x] `yes`
-- [x] `arch`
-- [x] `whoami`
 - [x] `head`
 - [x] `hostid`
-- [x] `sleep`
-- [x] `tty`
 - [x] `id`
+- [x] `rev`
+- [x] `sleep`
+- [x] `true`
+- [x] `tty`
+- [x] `whoami`
+- [x] `yes`
 
----
+## Not yet implemented
 
-
-##  Not Yet Implemented
 - [ ] base32
 - [ ] base64
 - [ ] chcon
@@ -112,3 +144,7 @@ GNU coreutils implemented in Go
 - [ ] vdir
 - [ ] wc
 - [ ] who
+
+## License
+
+See [LICENSE](LICENSE).

@@ -1,46 +1,50 @@
-BUILD_DIR := ./bin
-CMD_DIR := ./cmd
-
+BIN_DIR := bin
+CMD_DIR := cmd
 COMMANDS := $(notdir $(wildcard $(CMD_DIR)/*))
+GO ?= go
 
-GO := go
-.DEFAULT_GOAT := build
+.DEFAULT_GOAL := build
+.PHONY: build install run test fmt vet check clean help
 
-build: ## Build all commands
+build: ## Build every command into ./bin
+	@mkdir -p $(BIN_DIR)
 	@for cmd in $(COMMANDS); do \
 		echo "Building $$cmd..."; \
-		mkdir -p $(BUILD_DIR); \
-		$(GO) build -o $(BUILD_DIR)/$$cmd $(CMD_DIR)/$$cmd; \
+		$(GO) build -o $(BIN_DIR)/$$cmd ./$(CMD_DIR)/$$cmd || exit 1; \
 	done
 	@echo "All commands built successfully!"
 
+install: ## Install every command into GOPATH/bin
+	@$(GO) install ./$(CMD_DIR)/...
 
-# make run CMD=command
-run:
-ifndef CMD
-		@echo "Please specify a command to run. Example: make run CMD=command"
-		@exit 1
-endif
-	@$(BUILD_DIR)/$(CMD)
+run: build ## Run one command, e.g. make run CMD=rev ARGS=file.txt
+	@if [ -z "$(CMD)" ]; then \
+		echo "Please specify a command to run. Example: make run CMD=rev ARGS=file.txt"; \
+		exit 1; \
+	fi
+	@$(BIN_DIR)/$(CMD) $(ARGS)
 
-install:
-	@echo "building"
-	@for cmd in $(COMMANDS) ; do \
-		$(GO) install $(CMD_DIR)/$$cmd; \
-	done
+test: ## Run the test suite
+	@$(GO) test ./...
 
-# Run tests
-test:
-	@echo "TEST"
+fmt: ## Format every Go file
+	@gofmt -l -w .
 
-# Clean build dir
-clean:
-	@rm -rf $(BUILD_DIR)
+vet: ## Run go vet
+	@$(GO) vet ./...
 
-help:
-	@echo "  make build        - Build all commands"
-	@echo "  make run CMD=name - Run a specific command (e.g., make run CMD=rev)"
+check: fmt vet test ## Format, vet, and test
+
+clean: ## Remove build artifacts
+	@rm -rf $(BIN_DIR)
+
+help: ## Show this help
+	@echo "  make build        - Build all commands into ./bin"
+	@echo "  make run CMD=name - Run a specific command (e.g., make run CMD=rev ARGS=file.txt)"
 	@echo "  make install      - Install all binaries to GOPATH/bin"
 	@echo "  make test         - Run all tests"
+	@echo "  make fmt          - Format all Go files"
+	@echo "  make vet          - Run go vet"
+	@echo "  make check        - Format, vet, and test"
 	@echo "  make clean        - Remove build artifacts"
 	@echo "  make help         - Show this help message"
